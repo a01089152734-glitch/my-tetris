@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEON TETRIS - 모던 글래스모피즘 아케이드</title>
+  <meta name="description" content="화려한 네온 스타일의 글래스모피즘 디자인과 실시간 8비트 사운드 합성기, 로컬 하이스코어 시스템이 결합된 현대적인 테트리스 웹 게임입니다.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background neon gradient blobs -->
+  <div class="bg-blobs">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+  </div>
+
+  <div id="app-container">
+    <main class="glass-card" id="tetris-card">
+      <header>
+        <h1>NEON TETRIS</h1>
+      </header>
+
+      <div class="game-layout">
+        <!-- Canvas board and Overlay Screens -->
+        <section class="canvas-container">
+          <canvas id="canvas"></canvas>
+
+          <!-- Start Overlay Screen -->
+          <div id="start-screen" class="overlay-screen">
+            <h2>NEON TETRIS</h2>
+            <p>스페이스바를 누르거나 아래 버튼을 클릭하여 게임을 시작하세요.</p>
+            <button id="btn-play" class="btn primary">PLAY GAME</button>
+          </div>
+
+          <!-- Pause Overlay Screen -->
+          <div id="pause-screen" class="overlay-screen hidden">
+            <h2>PAUSED</h2>
+            <p>게임이 일시정지 되었습니다. ESC 키 또는 재생 버튼을 눌러 재개하세요.</p>
+          </div>
+
+          <!-- Game Over Overlay Screen -->
+          <div id="gameover-screen" class="overlay-screen hidden">
+            <h2>GAME OVER</h2>
+            <p>최종 점수</p>
+            <div id="final-score" class="score-display" style="font-size: 2.2rem; font-weight: 800; color: var(--neon-pink); margin-bottom: 1.5rem; font-family: monospace;">00000</div>
+            <button id="btn-play-again" class="btn primary">PLAY AGAIN</button>
+          </div>
+        </section>
+
+        <!-- Sidebar (Score, Next, Audio controls) -->
+        <aside class="sidebar">
+          <!-- Upcoming Piece Panel -->
+          <section class="panel-section">
+            <h3>NEXT PIECE</h3>
+            <canvas id="upcoming"></canvas>
+          </section>
+
+          <!-- Stats Panel -->
+          <section class="panel-section stats-section">
+            <h3>GAME STATS</h3>
+            <div class="stats-container">
+              <div class="stat-item">
+                <span class="label">SCORE</span>
+                <span id="score" class="val">00000</span>
+              </div>
+              <div class="stat-item">
+                <span class="label">LINES</span>
+                <span id="rows" class="val">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="label">LEVEL</span>
+                <span id="level" class="val">1</span>
+              </div>
+              <div class="stat-item">
+                <span class="label">HIGH SCORE</span>
+                <span id="highscore" class="val">00000</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Controls and Audio Panel -->
+          <section class="panel-section">
+            <h3>CONTROLS</h3>
+            <div class="controls-container">
+              <button id="btn-pause" class="btn secondary" disabled>PAUSE</button>
+              
+              <div class="audio-controls">
+                <div class="audio-row">
+                  <span>MUTE SOUND</span>
+                  <button id="btn-mute" class="btn-icon">🔊</button>
+                </div>
+                <div class="audio-row">
+                  <span>VOLUME</span>
+                  <input type="range" id="volume-slider" class="slider" min="0" max="1" step="0.1" value="0.5">
+                </div>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Virtual keypad for touchscreen/mobile users -->
+      <section class="virtual-keypad">
+        <button id="key-left" class="btn-key" aria-label="왼쪽 이동">◀</button>
+        <button id="key-rotate" class="btn-key" aria-label="블록 회전">▲</button>
+        <button id="key-right" class="btn-key" aria-label="오른쪽 이동">▶</button>
+        <button id="key-drop" class="btn-key col-span-3" aria-label="아래로 떨어뜨리기">▼</button>
+      </section>
+
+      <!-- Keyboards Controls Guide -->
+      <footer class="info-section">
+        <p>PC 조작: <kbd>◀</kbd> <kbd>▶</kbd> 이동 | <kbd>▲</kbd> 회전 | <kbd>▼</kbd> 빠른 낙하 | <kbd>ESC</kbd> 일시정지</p>
+      </footer>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
